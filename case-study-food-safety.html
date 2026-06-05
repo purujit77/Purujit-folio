@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplier Food Safety Query Portal | Purujit</title>
+    <meta name="description" content="Design submission for SmartFoodSafe's Supplier Food Safety Query Portal. An enterprise compliance, query tracking, and risk management dashboard built to reduce friction for QA teams.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Custom styles for Food Safety Case Study elements */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 2rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            background-color: var(--card-bg);
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0;
+            background-color: transparent;
+            border: none;
+        }
+        .comparison-table th, .comparison-table td {
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .comparison-table th {
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            background-color: var(--bg-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        .comparison-table td {
+            font-size: var(--text-subtext);
+            color: var(--text-secondary);
+            line-height: var(--line-height-normal);
+        }
+        .comparison-table td strong {
+            color: var(--text-primary);
+        }
+        .color-swatch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .color-swatch-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            transition: transform var(--transition-normal);
+        }
+        .color-swatch-card:hover {
+            transform: translateY(-2px);
+        }
+        .color-preview {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-full);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            flex-shrink: 0;
+        }
+        .color-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .color-name {
+            font-size: 0.9rem;
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+        }
+        .color-hex {
+            font-size: 0.8rem;
+            font-family: monospace;
+            color: var(--text-secondary);
+        }
+        .color-desc {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            opacity: 0.85;
+        }
+        .accessibility-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .accessibility-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+        }
+        .accessibility-card h4 {
+            font-size: 1.1rem;
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .accessibility-card h4 i {
+            color: var(--accent-color);
+        }
+        .accessibility-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: var(--line-height-relaxed);
+        }
+        @media (max-width: 768px) {
+            .accessibility-grid {
+                grid-template-columns: 1fr;
+            }
+            .table-wrapper {
+                margin-top: 1.5rem;
+                overflow-x: visible;
+            }
+            .comparison-table thead {
+                display: none;
+            }
+            .comparison-table, 
+            .comparison-table tbody, 
+            .comparison-table tr, 
+            .comparison-table td {
+                display: block;
+                width: 100%;
+            }
+            .comparison-table tr {
+                padding: 1.25rem 1.5rem;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .comparison-table tr:last-child {
+                border-bottom: none;
+            }
+            .comparison-table td {
+                padding: 0.35rem 0;
+                border-bottom: none;
+                font-size: 0.9rem;
+                line-height: var(--line-height-relaxed);
+            }
+            .comparison-table td:first-child {
+                padding-bottom: 0.5rem;
+                border-bottom: 1px dashed var(--border-color);
+                margin-bottom: 0.5rem;
+                font-size: 1rem;
+                color: var(--text-primary);
+            }
+            .comparison-table td:nth-child(2)::before {
+                content: "Before: ";
+                font-weight: var(--font-weight-semibold);
+                color: var(--text-primary);
+                opacity: 0.8;
+            }
+            .comparison-table td:nth-child(3)::before {
+                content: "After: ";
+                font-weight: var(--font-weight-semibold);
+                color: var(--accent-color);
+            }
+        }
+    </style>
+</head>
+<body class="case-study-body">
+    <nav class="navbar scrolled cs-navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Purujit KG.</a>
+            <div class="nav-right">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
+                    <i class="ph ph-moon"></i>
+                </button>
+                <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu">
+                    <i class="ph ph-list"></i>
+                </button>
+                <div class="nav-links">
+                    <a href="index.html#work">Work</a>
+                    <a href="index.html#process">Process</a>
+                    <a href="resume.pdf" class="btn btn-secondary" download>Resume</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="case-study-main">
+
+        <!-- Hero / Overview -->
+        <section class="cs-hero">
+            <div class="cs-hero-container">
+                <div class="cs-hero-header">
+                    <div class="cs-hero-badge-container">
+                        <div class="cs-badge">Case Study</div>
+                        <a href="https://behance.net/purujitkg" target="_blank" class="cs-badge cs-badge-live">
+                            <i class="ph ph-arrow-square-out"></i>
+                            Behance Profile
+                        </a>
+                    </div>
+                    <h1 class="cs-title">SmartFoodSafe</h1>
+                    <p class="cs-subtitle">Supplier Food Safety Query Portal — an enterprise-grade compliance tracking, query resolution, and risk management system designed to reduce compliance friction for QA teams.</p>
+                </div>
+
+                <div class="cs-hero-meta">
+                    <div class="meta-column">
+                        <h4>Category</h4>
+                        <p>B2B SaaS / Enterprise<br>Compliance Design</p>
+                    </div>
+                    <div class="meta-column">
+                        <h4>My Role</h4>
+                        <p>Product Thinking<br>UX Strategy<br>UI Design<br>Design Systems</p>
+                    </div>
+                    <div class="meta-column">
+                        <h4>Outcome</h4>
+                        <p>Morning briefing under 5 mins<br>Audit prep in under 2 hours<br>Zero missed certificates</p>
+                    </div>
+                    <div class="meta-column">
+                        <h4>Figma/Behance Link</h4>
+                        <p>
+                            <a href="https://behance.net/purujitkg" target="_blank" class="cs-live-link">
+                                behance.net/purujitkg
+                                <i class="ph ph-arrow-square-out"></i>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="cs-hero-image-wrapper">
+                    <div class="cs-image-placeholder hero-placeholder">
+                        <img src="images/foodsafetymockup.png" alt="SmartFoodSafe Supplier Food Safety Query Portal Interface">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Challenge -->
+        <section class="cs-section cs-bg-light">
+            <div class="cs-container-wide">
+                <div class="cs-challenge-layout">
+                    <div class="cs-challenge-header">
+                        <span class="cs-section-num">01</span>
+                        <h2>The Challenge</h2>
+                        <p class="cs-lead">QA teams traditionally manage supplier compliance through disjointed spreadsheets and emails, creating severe vulnerabilities in food safety audits.</p>
+                    </div>
+
+                    <div class="cs-challenge-body">
+                        <div class="cs-traditional-flow">
+                            <div class="cs-flow-label">Legacy Experience (Spreadsheets &amp; Email)</div>
+                            <div class="cs-flow-steps">
+                                <div class="cs-flow-step cs-flow-step--striked">
+                                    <i class="ph ph-table"></i>
+                                    <span>Checks 3+ Sheets Every Morning</span>
+                                </div>
+                                <i class="ph ph-arrow-right cs-flow-sep"></i>
+                                <div class="cs-flow-step cs-flow-step--striked">
+                                    <i class="ph ph-clock-counter-clockwise"></i>
+                                    <span>No Certificate Expiry Alerts</span>
+                                </div>
+                                <i class="ph ph-arrow-right cs-flow-sep"></i>
+                                <div class="cs-flow-step cs-flow-step--striked">
+                                    <i class="ph ph-envelope"></i>
+                                    <span>Untracked Email Back-and-Forth</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cs-vs-divider">
+                            <span>vs</span>
+                        </div>
+
+                        <div class="cs-new-flow">
+                            <div class="cs-flow-label cs-flow-label--accent">The SmartFoodSafe Portal</div>
+                            <div class="cs-flow-steps">
+                                <div class="cs-flow-step cs-flow-step--active">
+                                    <i class="ph ph-layout"></i>
+                                    <span>Supplier Watchlists &amp; Scorecard</span>
+                                </div>
+                                <i class="ph ph-arrow-right cs-flow-sep"></i>
+                                <div class="cs-flow-step cs-flow-step--active">
+                                    <i class="ph ph-bell"></i>
+                                    <span>Automated 30-Day Warnings</span>
+                                </div>
+                                <i class="ph ph-arrow-right cs-flow-sep"></i>
+                                <div class="cs-flow-step cs-flow-step--active">
+                                    <i class="ph ph-chat-circle-dots"></i>
+                                    <span>Centralized Auditable Thread</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="cs-challenge-insight"><strong>Priya S. (QA / Food Safety Manager)</strong> manages 40–50 suppliers. Before this portal, she spent 45 minutes every morning checking sheets and tracking expirations manually. A single missed certificate created legal liability and audit failure risks.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Defining the Experience -->
+        <section class="cs-section">
+            <div class="cs-container-wide">
+                <div class="max-w-800 mb-xl">
+                    <span class="cs-section-num">02</span>
+                    <h2>Defining the Experience</h2>
+                    <p class="cs-lead">Before laying out pixels, the system was grounded in the specific morning questions Priya needs to answer, aligned with business metrics and design guidelines.</p>
+                </div>
+
+                <div class="cs-goals-grid">
+                    <div class="cs-goals-card">
+                        <div class="cs-goals-icon">
+                            <i class="ph ph-user-circle"></i>
+                        </div>
+                        <h3>Priya's Daily Goals</h3>
+                        <ul class="cs-goals-list">
+                            <li>Identify which suppliers need immediate attention</li>
+                            <li>Detect expiring or already expired certificates instantly</li>
+                            <li>Track open queries currently waiting for supplier responses</li>
+                        </ul>
+                    </div>
+
+                    <div class="cs-goals-card">
+                        <div class="cs-goals-icon">
+                            <i class="ph ph-chart-line-up"></i>
+                        </div>
+                        <h3>Business Outcomes</h3>
+                        <ul class="cs-goals-list">
+                            <li>Establish a robust compliance safety net</li>
+                            <li>Improve query turnaround and supplier transparency</li>
+                            <li>Provide instant audit preparation &amp; legal trail</li>
+                        </ul>
+                    </div>
+
+                    <div class="cs-goals-card">
+                        <div class="cs-goals-icon">
+                            <i class="ph ph-compass"></i>
+                        </div>
+                        <h3>UX Principles</h3>
+                        <ul class="cs-goals-list">
+                            <li>High data density without cognitive overload</li>
+                            <li>Task-based categorization (actual tasks, not statuses)</li>
+                            <li>Double encoding of status (color + text label)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Information Architecture / Journeys -->
+        <section class="cs-section cs-bg-light">
+            <div class="cs-container-wide">
+                <div class="cs-ia-layout">
+                    <div class="cs-funnel">
+                        <div class="max-w-800 mb-md">
+                            <span class="cs-section-num">03</span>
+                            <h2>Core User Journeys</h2>
+                            <p class="cs-lead">The portal streamlines the four key workflows Priya performs every single morning.</p>
+                        </div>
+                        <div class="cs-funnel-step">
+                            <span class="cs-funnel-num">J01</span>
+                            <div class="cs-funnel-content">
+                                <strong>Search / Select Supplier</strong>
+                                <span>Morning dashboard → Health scorecard check → Deep dive into Supplier Profile.</span>
+                            </div>
+                        </div>
+                        <div class="cs-funnel-arrow"><i class="ph ph-arrow-down"></i></div>
+                        <div class="cs-funnel-step">
+                            <span class="cs-funnel-num">J02</span>
+                            <div class="cs-funnel-content">
+                                <strong>Raise a Food Safety Query</strong>
+                                <span>Spot issue → Click persistent "+ Raise Query" → Slide Drawer → Apply pre-filled template.</span>
+                            </div>
+                        </div>
+                        <div class="cs-funnel-arrow"><i class="ph ph-arrow-down"></i></div>
+                        <div class="cs-funnel-step">
+                            <span class="cs-funnel-num">J03</span>
+                            <div class="cs-funnel-content">
+                                <strong>Track Query Progress</strong>
+                                <span>Open Tracker → Filter by urgent chips → View interactive thread &amp; documents → Resolve or Escalate.</span>
+                            </div>
+                        </div>
+                        <div class="cs-funnel-arrow"><i class="ph ph-arrow-down"></i></div>
+                        <div class="cs-funnel-step">
+                            <span class="cs-funnel-num">J04</span>
+                            <div class="cs-funnel-content">
+                                <strong>Review Compliance Watchlist</strong>
+                                <span>Check Watchlist panel → Click expiring item → Open Profile → Resolve directly via row action.</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cs-site-structure">
+                        <h3>Interconnected Architecture</h3>
+                        <p class="cs-text-md mb-md">Rather than isolation, all four journeys are tightly woven together. Entry points allow jumping from screen to screen seamlessly:</p>
+                        <div class="cs-structure-grid">
+                            <div class="cs-structure-item">
+                                <i class="ph ph-layout"></i>
+                                <span>Dashboard Watchlist</span>
+                            </div>
+                            <div class="cs-structure-item">
+                                <i class="ph ph-list-checks"></i>
+                                <span>Query Tracker</span>
+                            </div>
+                            <div class="cs-structure-item">
+                                <i class="ph ph-user-focus"></i>
+                                <span>Supplier Profile</span>
+                            </div>
+                        </div>
+                        <p class="cs-structure-note">Priya can access a Supplier Profile directly from the dashboard, a tracker row, or a specific query detail. The "+ Raise New Query" trigger remains floating and accessible globally on every workspace view.</p>
+                        <div class="cs-image-placeholder" style="margin-top: 2rem; max-width: 500px; width: 100%; border: none; box-shadow: none; background: transparent;">
+                            <img src="images/userflow.png" style="width: 100%; height: auto; display: block; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--card-shadow);" alt="Supplier Portal User Flow Diagram">
+                        </div>
+                      
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process & Strategy -->
+        <section class="cs-section cs-bg-dark">
+            <div class="cs-container-wide">
+                <div class="max-w-800 mb-xl">
+                    <span class="cs-section-num">04</span>
+                    <h2>Design &amp; Build Process</h2>
+                    <p class="cs-lead">A fast, intentional design workflow that skipped traditional steps to focus on high-fidelity validation.</p>
+                </div>
+
+                <div class="cs-process-steps">
+                    <div class="cs-process-step">
+                        <div class="cs-process-step-header">
+                            <div class="cs-process-num">Step 01</div>
+                            <h3>Product Direction</h3>
+                        </div>
+                        <div class="cs-process-step-body">
+                            <p>Defined the strategic foundation — understanding Priya's daily tasks, the compliance safety net, and the page navigation flow before drafting any layout.</p>
+                            <div class="cs-process-tags">
+                                <span>Strategic Alignment</span>
+                                <span>SaaS Flow Mapping</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cs-process-step">
+                        <div class="cs-process-step-header">
+                            <div class="cs-process-num">Step 02</div>
+                            <h3>Mental Wireframing</h3>
+                        </div>
+                        <div class="cs-process-step-body">
+                            <p>Skipped static low-fidelity wireframes entirely. The visual logic and screen hierarchies were defined in user journeys beforehand, enabling a direct transition to high-fidelity.</p>
+                            <div class="cs-process-tags">
+                                <span>Rapid Visualization</span>
+                                <span>Journey Logic</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cs-process-step">
+                        <div class="cs-process-step-header">
+                            <div class="cs-process-num">Step 03</div>
+                            <h3>Domain Component Engineering</h3>
+                        </div>
+                        <div class="cs-process-step-body">
+                            <p>Created tailored, high-density elements specifically for food compliance vocabulary (like the Supplier Health Scorecard with its 6 indicators and colored status badges).</p>
+                            <div class="cs-process-tags">
+                                <span>Custom Component Design</span>
+                                <span>High Data Density</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cs-process-step">
+                        <div class="cs-process-step-header">
+                            <div class="cs-process-num">Step 04</div>
+                            <h3>Continuous Refinement</h3>
+                        </div>
+                        <div class="cs-process-step-body">
+                            <p>Refined user interfaces through scenario testing (e.g., how the interface handles selecting multiple queries or adapting forms based on query type selection).</p>
+                            <div class="cs-process-tags">
+                                <span>Interactive Testing</span>
+                                <span>Edge Case Polish</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- UI Screens & Design Decisions -->
+        <section class="cs-section">
+            <div class="cs-container-wide">
+                <div class="max-w-800 mb-xl">
+                    <span class="cs-section-num">05</span>
+                    <h2>Key Screens &amp; Decisions</h2>
+                    <p class="cs-lead">Six screens custom-built around Priya's real daily pain points, featuring specific UX design decisions.</p>
+                </div>
+
+                <div class="cs-key-decisions">
+                    <div class="cs-key-decision">
+                        <div class="cs-kd-num">01</div>
+                        <div class="cs-kd-content">
+                            <h3>Dashboard: The Morning Command Centre</h3>
+                            <p>Features a stat strip, two side-by-side watchlists, and a Supplier Health Scorecard showing 6 compliance indicators per row.</p>
+                            <p class="cs-text-md" style="margin-top: 0.5rem; margin-bottom: 1.5rem;"><strong>Decisions:</strong>
+                                Dual watchlists separate time-based concerns (expiries) from resolution-based concerns (NCs/queries) to reduce mental grouping. 
+                                Category chips (e.g. Certs Expiring, Missing Docs) reflect Priya's tasks rather than raw data status. Inline action buttons allow initiating a query in one click without leaving the page.
+                            </p>
+                            <div class="cs-image-placeholder aspect-video">
+                                <img src="images/Dashboard.png" alt="Supplier Portal Command Centre Dashboard Mockup">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cs-key-decision">
+                        <div class="cs-kd-num">02</div>
+                        <div class="cs-kd-content">
+                            <h3>Query Tracker: Central Resolution Queue</h3>
+                            <p>A tabular tracker for managing all open compliance inquiries, utilizing colored filter chips and priority badges.</p>
+                            <p class="cs-text-md" style="margin-top: 0.5rem; margin-bottom: 1.5rem;"><strong>Decisions:</strong>
+                                Kept Priority and Status columns separated to prevent merging independent information. 
+                                Highlighted the Query Age column in red if a query is overdue, drawing instant focus to aging items. 
+                                Rendered live query counts directly on the filter chips so Priya knows outstanding volumes without clicking.
+                            </p>
+                            <div class="cs-image-placeholder aspect-video">
+                                <img src="images/Desktop (2).png" alt="Supplier Portal Query Tracker Queue Mockup">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cs-key-decision">
+                        <div class="cs-kd-num">03</div>
+                        <div class="cs-kd-content">
+                            <h3>Query Tracker: Bulk Selection Operations</h3>
+                            <p>Allows selecting multiple queries to trigger bulk operations like export or archiving.</p>
+                            <p class="cs-text-md" style="margin-top: 0.5rem; margin-bottom: 1.5rem;"><strong>Decisions:</strong>
+                                Placed the contextual bar at the top right instead of a floating overlay to keep row selections visible. 
+                                Displays the selection count explicitly to prevent accidental operations. 
+                                Incorporated checkboxes specifically to support bulk document evidence exports for incoming audits.
+                            </p>
+                            <div class="cs-image-placeholder aspect-video">
+                                <img src="images/Bulk Select.png" alt="Supplier Portal Bulk Selection Operations Mockup">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cs-key-decision">
+                        <div class="cs-kd-num">04</div>
+                        <div class="cs-kd-content">
+                            <h3>Raise New Query: sliding Drawer Overlay</h3>
+                            <p>A slide-out drawer that prompts query generation without leaving the current dashboard or tracker view.</p>
+                            <p class="cs-text-md" style="margin-top: 0.5rem; margin-bottom: 1.5rem;"><strong>Decisions:</strong>
+                                Opted for a sliding drawer instead of a full-page redirect to maintain the visual context of what triggered the query. 
+                                Included a template selector (e.g., Certificate Renewal Reminder) to auto-populate email headers and content. 
+                                Structured the form fields dynamically (e.g., choosing "NC" opens reference number inputs, while "Certificate" displays expiry/type fields).
+                            </p>
+                            <div class="cs-image-placeholder aspect-video">
+                                <img src="images/Slider.png" alt="Supplier Portal Raise New Query Drawer Mockup">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cs-key-decision">
+                        <div class="cs-kd-num">05</div>
+                        <div class="cs-kd-content">
+                            <h3>Query Detail: Three-Panel Conversation Interface</h3>
+                            <p>An auditable, centralized page showing the conversation history, query metadata, and related files.</p>
+                            <p class="cs-text-md" style="margin-top: 0.5rem; margin-bottom: 1.5rem;"><strong>Decisions:</strong>
+                                Organized the interface into three parallel panels (Supplier info &amp; Stepper timeline, Conversation thread, and Documents Panel) so Priya doesn't have to cycle back and forth. 
+                                Allocated the largest width (45%) to the chat column. 
+                                Aggregated all files shared in the thread into a right-side panel for fast retrieval during audit inspections.
+                            </p>
+                            <div class="cs-image-placeholder aspect-video">
+                                <img src="images/Details.png" alt="Supplier Portal Query Detail Three-Panel Conversation Interface Mockup">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cs-key-decision">
+                        <div class="cs-kd-num">06</div>
+                        <div class="cs-kd-content">
+                            <h3>Supplier Profile: The Single Source of Truth</h3>
+                            <p>A complete dashboard displaying the historical record of certificates, NC reports, and queries for a single partner.</p>
+                            <p class="cs-text-md" style="margin-top: 0.5rem; margin-bottom: 1.5rem;"><strong>Decisions:</strong>
+                                Converted the layout to a dedicated profile view to eliminate searching multiple tables. 
+                                Used category chips with counts instead of tab panels for filtering. 
+                                Removed bulk checkboxes since no bulk actions apply to mixed-data sets, and mapped contextual action buttons (View, Raise Query, Follow Up) to every single row item.
+                            </p>
+                            <div class="cs-image-placeholder aspect-video">
+                                <img src="images/Supplier.png" alt="Supplier Profile Compliance Single Source of Truth Mockup">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Friction Reduction & Accessibility -->
+        <section class="cs-section cs-bg-light">
+            <div class="cs-container-wide">
+                <div class="max-w-800 mb-lg">
+                    <span class="cs-section-num">06</span>
+                    <h2>Friction Reduction &amp; Accessibility</h2>
+                    <p class="cs-lead">How the portal transforms Priya's day-to-day productivity while adhering to WCAG and accessibility standards.</p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Activity Area</th>
+                                <th>Before the Portal</th>
+                                <th>After the Portal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Morning Briefing Scan</strong></td>
+                                <td>45 minutes across 3+ spreadsheets</td>
+                                <td>Under 5 minutes via watchlists</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Retrieving Audit Files</strong></td>
+                                <td>12+ minutes digging through old emails</td>
+                                <td>Under 1 minute in the Documents panel</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Raising a Compliance Query</strong></td>
+                                <td>Find contact, compose email, attach files, send</td>
+                                <td>3 clicks using pre-filled templates</td>
+                            </tr>
+                            <tr>
+                                <td><strong>NC (Non-Conformance) Tracking</strong></td>
+                                <td>Manual spreadsheets with no reminders</td>
+                                <td>Automated watchlists with visual indicators</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Preparing for Audits</strong></td>
+                                <td>2 full days of pulling files &amp; records</td>
+                                <td>Under 2 hours using bulk query exports</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Missed Expiry Incidents</strong></td>
+                                <td>Average of 4 missed expirations per year</td>
+                                <td>Zero due to 30-day warnings</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="accessibility-grid">
+                    <div class="accessibility-card">
+                        <h4><i class="ph ph-eye"></i> Visual Accessibility</h4>
+                        <p>Colors are never the sole conveyor of information. All statuses pair color indicators (red, amber, green) with descriptive text labels. Colors are tuned to satisfy WCAG AA contrast standards against light backgrounds.</p>
+                    </div>
+                    <div class="accessibility-card">
+                        <h4><i class="ph ph-keyboard"></i> Assistive &amp; Interaction Patterns</h4>
+                        <p>Collapsed sidebars feature hover-triggered tooltips for screen readers. Form fields use descriptive floating labels and error states render inline, pointing directly to input fields instead of showing generic alerts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Metrics -->
+        <section class="cs-section cs-bg-dark">
+            <div class="cs-container-wide">
+                <div class="max-w-800 mb-xl">
+                    <span class="cs-section-num">07</span>
+                    <h2>Measurable Value</h2>
+                    <p class="cs-lead">Strategic metrics that validate the design decisions of the Query Portal.</p>
+                </div>
+
+                <div class="cs-impact-grid">
+                    <div class="cs-impact-card">
+                        <i class="ph ph-shield-check"></i>
+                        <h3>Risk Mitigation</h3>
+                        <p>Automated 30-day certificate warnings and open NC watchlists prevent compliance lapses before they trigger audit violations.</p>
+                    </div>
+                    <div class="cs-impact-card">
+                        <i class="ph ph-lightning"></i>
+                        <h3>Decision Velocity</h3>
+                        <p>Color-coded urgency, inline row actions, and pre-filled email templates reduce common response flows from 3 minutes to under 30 seconds.</p>
+                    </div>
+                    <div class="cs-impact-card">
+                        <i class="ph ph-users"></i>
+                        <h3>Centralization</h3>
+                        <p>All supplier communications and shared files are bound to their respective queries, removing scattered email trails.</p>
+                    </div>
+                    <div class="cs-impact-card">
+                        <i class="ph ph-file-text"></i>
+                        <h3>Audit Auditability</h3>
+                        <p>Centralized document hubs and fully timestamped activity logs provide a ready-to-export compliance trail.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Design System -->
+        <section class="cs-section">
+            <div class="cs-container-wide">
+                <div class="max-w-800 mb-lg">
+                    <span class="cs-section-num">08</span>
+                    <h2>The Design System</h2>
+                    <p class="cs-lead">Built with standard components optimized for data density, legibility, and visual hierarchy.</p>
+                </div>
+
+                <div>
+                    <h3>Harmonious Color Palette</h3>
+                    <p class="cs-text-md">Custom-tailored HSL values mapped to clear functional roles in the interface:</p>
+                    <div class="color-swatch-grid">
+                        <div class="color-swatch-card">
+                            <div class="color-preview" style="background-color: #6D28D9;"></div>
+                            <div class="color-info">
+                                <span class="color-name">Brand / Primary</span>
+                                <span class="color-hex">#6D28D9</span>
+                                <span class="color-desc">CTAs, active states, links</span>
+                            </div>
+                        </div>
+                        <div class="color-swatch-card">
+                            <div class="color-preview" style="background-color: #DC2626;"></div>
+                            <div class="color-info">
+                                <span class="color-name">Danger / Critical</span>
+                                <span class="color-hex">#DC2626</span>
+                                <span class="color-desc">Expired, overdue, high priority</span>
+                            </div>
+                        </div>
+                        <div class="color-swatch-card">
+                            <div class="color-preview" style="background-color: #D97706;"></div>
+                            <div class="color-info">
+                                <span class="color-name">Warning / Caution</span>
+                                <span class="color-hex">#D97706</span>
+                                <span class="color-desc">Expiring soon, medium priority</span>
+                            </div>
+                        </div>
+                        <div class="color-swatch-card">
+                            <div class="color-preview" style="background-color: #16A34A;"></div>
+                            <div class="color-info">
+                                <span class="color-name">Success / Healthy</span>
+                                <span class="color-hex">#16A34A</span>
+                                <span class="color-desc">Resolved, valid compliance</span>
+                            </div>
+                        </div>
+                        <div class="color-swatch-card">
+                            <div class="color-preview" style="background-color: #2563EB;"></div>
+                            <div class="color-info">
+                                <span class="color-name">Info / Comms</span>
+                                <span class="color-hex">#2563EB</span>
+                                <span class="color-desc">Pending queries, in progress</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cs-spacer-md"></div>
+
+                <div class="cs-grid-2">
+                    <div class="cs-text-content">
+                        <h3>Typography: Inter</h3>
+                        <p>Google Fonts' Inter is loaded for maximum readability in data-dense grids and lists. Monospaced and tabular number variants are declared for counts, dates, and query ages to ensure perfect alignment in columns.</p>
+                    </div>
+                    <div class="cs-text-content">
+                        <h3>Component Foundation: Untitled UI</h3>
+                        <p>Leveraged Untitled UI as the baseline framework for sizing grids, spacing tokens, form buttons, and input elements, layering custom domain-specific structures on top to align with food safety vocabulary.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Next Case Study -->
+        <section class="cs-footer-nav">
+            <div class="cs-container-wide">
+                <div class="text-center mx-auto max-w-800">
+                    <span class="cs-next-label">Next Project</span>
+                    <a href="case-study-proximity.html" class="cs-next-link">
+                        <h2>Proximity Design Studio</h2>
+                        <i class="ph ph-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">Purujit KG.</a>
+                    <p>AI Native Product Designer</p>
+                </div>
+                <div class="footer-links">
+                    <a href="mailto:purujit.product@gmail.com">Email</a>
+                    <a href="https://linkedin.com/in/purujitkg" target="_blank">LinkedIn</a>
+                    <a href="https://behance.net/purujitkg" target="_blank">Behance</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Purujit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purujit | AI Native Product Designer</title>
+    <meta name="description" content="Portfolio of Purujit, an AI Native Product Designer with 3 years of experience in UX design.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Purujit KG.</a>
+            <div class="nav-right">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
+                    <i class="ph ph-moon"></i>
+                </button>
+                <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu">
+                    <i class="ph ph-list"></i>
+                </button>
+                <div class="nav-links">
+                    <a href="#work">Work</a>
+                    <a href="#process">Process</a>
+                    <a href="resume.pdf" class="btn btn-secondary" download>Resume</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home" data-theme="dark">
+            <div class="hero-mesh-bg">
+                <div class="mesh-sweep sweep-1"></div>
+                <div class="mesh-sweep sweep-2"></div>
+                <div class="mesh-sweep sweep-3"></div>
+            </div>
+            <div class="container relative-z">
+                <div class="hero-content text-center">
+                    <span class="badge hero-badge">
+                        <i class="ph-fill ph-sparkle"></i> UX & Product Design
+                    </span>
+                    <h1>I design AI-native products<br>that feel <span class="italic-emphasis">human.</span></h1>
+                    <p class="subtitle">I'm Purujit. I have 3 years of experience turning complex AI capabilities into simple, intuitive, and valuable user experiences.</p>
+                    <div class="hero-cta">
+                        <a href="#work" class="btn btn-primary btn-pill">See my work</a>
+                        <a href="resume.pdf" target="_blank" class="btn btn-glass btn-pill" download>Download Resume</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Works Section -->
+        <section class="works" id="work">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Selected Work</h2>
+                    <p>A collection of products I've designed recently.</p>
+                </div>
+                
+                <div class="works-grid">
+                    <!-- Project 1 -->
+                    <a href="case-study-proximity.html" class="work-card">
+                        <div class="work-image">
+                            <img src="images/proximity_design.png" alt="Proximity Design Studio Showcase">
+                        </div>
+                        <div class="work-info">
+                            <h3>Proximity Design Studio</h3>
+                            <p>Designing and building the digital home for an AI-native one-person studio, from positioning and copy to a production-ready site shipped entirely with AI-assisted workflows.</p>
+                        </div>
+                    </a>
+
+                    <!-- Project 2 -->
+                    <a href="case-study-ai-journal.html" class="work-card">
+                        <div class="work-image">
+                            <img src="images/Hush mockup.png" alt="ProjectHush Mobile Interface">
+                        </div>
+                        <div class="work-info">
+                            <h3>ProjectHush</h3>
+                            <p>A sleek mobile app interface for context-aware AI active noise control and auditory management.</p>
+                        </div>
+                    </a>
+
+                    <!-- Project 3 -->
+                    <a href="case-study-food-safety.html" class="work-card">
+                        <div class="work-image">
+                            <img src="images/foodsafetymockup.png" alt="Food Safety Compliance Platform">
+                        </div>
+                        <div class="work-info">
+                            <h3>SmartFoodSafe</h3>
+                            <p>Supplier Food Safety Query Portal — an enterprise-grade compliance tracking, query resolution, and risk management system designed to reduce compliance friction for QA teams.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section class="process" id="process">
+            <div class="container">
+                <div class="process-header">
+                    <h2>How I work</h2>
+                    <p>A lean, AI-accelerated process that moves fast without cutting corners.</p>
+                </div>
+
+                <div class="wave-container">
+                    <!-- SVG wave with dots and dashed connectors -->
+                    <svg class="wave-svg" viewBox="0 0 1000 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+                        <defs>
+                            <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="var(--wave-stop-1)"/>
+                                <stop offset="50%" stop-color="var(--wave-stop-3)"/>
+                                <stop offset="100%" stop-color="var(--wave-stop-5)"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Base S-curve wave (faint, always visible) -->
+                        <path d="M 100,40 C 200,40 200,160 300,160 C 400,160 400,40 500,40 C 600,40 600,160 700,160 C 800,160 800,40 900,40" fill="none" stroke="url(#waveGrad)" stroke-width="2.5" opacity="0.35"/>
+
+                        <!-- Flowing animated shimmer on top -->
+                        <path class="wave-shimmer" d="M 100,40 C 200,40 200,160 300,160 C 400,160 400,40 500,40 C 600,40 600,160 700,160 C 800,160 800,40 900,40" fill="none" stroke="url(#waveGrad)" stroke-width="3" stroke-linecap="round"/>
+
+                        <!-- Dashed vertical connectors -->
+                        <line x1="100" y1="5"   x2="100" y2="35"  stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+                        <line x1="300" y1="165" x2="300" y2="195" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+                        <line x1="500" y1="5"   x2="500" y2="35"  stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+                        <line x1="700" y1="165" x2="700" y2="195" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+                        <line x1="900" y1="5"   x2="900" y2="35"  stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+                    </svg>
+
+                    <!-- HTML dots — glow delays synced to shimmer arrival times -->
+                    <div class="wave-dots">
+                        <div class="wave-dot wd-1" style="--dot-color: var(--wave-stop-1)"><div class="wd-glow"></div><div class="wd-core"></div></div>
+                        <div class="wave-dot wd-2" style="--dot-color: var(--wave-stop-2)"><div class="wd-glow"></div><div class="wd-core"></div></div>
+                        <div class="wave-dot wd-3" style="--dot-color: var(--wave-stop-3)"><div class="wd-glow"></div><div class="wd-core"></div></div>
+                        <div class="wave-dot wd-4" style="--dot-color: var(--wave-stop-4)"><div class="wd-glow"></div><div class="wd-core"></div></div>
+                        <div class="wave-dot wd-5" style="--dot-color: var(--wave-stop-5)"><div class="wd-glow"></div><div class="wd-core"></div></div>
+                    </div>
+
+                    <!-- 5-column content grid overlaid on SVG -->
+                    <div class="wave-steps">
+                        <div class="wave-step ws-top">
+                            <span class="ws-num">01</span>
+                            <h3>Understand</h3>
+                            <p>Clarify the goal, the user, and what success looks like before touching any tool.</p>
+                        </div>
+
+                        <div class="wave-step ws-bottom">
+                            <span class="ws-num">02</span>
+                            <h3>Research</h3>
+                            <p>Map the landscape and find the gaps worth solving — not just copying patterns.</p>
+                        </div>
+
+                        <div class="wave-step ws-top">
+                            <span class="ws-num">03</span>
+                            <h3>Build ideas fast</h3>
+                            <p>Design thinking as brain, AI as executor. Concept to prototype at speed.</p>
+                        </div>
+
+                        <div class="wave-step ws-bottom">
+                            <span class="ws-num">04</span>
+                            <h3>Refine</h3>
+                            <p>Iterate on every detail — layout, copy, motion — until it feels effortless.</p>
+                        </div>
+
+                        <div class="wave-step ws-top">
+                            <span class="ws-num">05</span>
+                            <h3>Ship the code</h3>
+                            <p>Write and deliver production-ready frontend — not just a Figma handoff.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Capabilities Section -->
+        <section class="capabilities" id="capabilities">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Additional Capabilities</h2>
+                    <p>Other areas where I can bring value to your product.</p>
+                </div>
+                
+                <div class="capabilities-grid">
+                    <div class="capability-card">
+                        <i class="ph ph-swatches"></i>
+                        <span>Brand Identity</span>
+                    </div>
+                    <div class="capability-card">
+                        <i class="ph ph-layout"></i>
+                        <span>Landing Pages</span>
+                    </div>
+                    <div class="capability-card">
+                        <i class="ph ph-magic-wand"></i>
+                        <span>Building with AI</span>
+                    </div>
+                    <div class="capability-card">
+                        <i class="ph ph-desktop"></i>
+                        <span>SaaS UX</span>
+                    </div>
+                    <div class="capability-card">
+                        <i class="ph ph-trend-up"></i>
+                        <span>CRO</span>
+                    </div>
+                    <div class="capability-card">
+                        <i class="ph ph-bounding-box"></i>
+                        <span>Design Systems</span>
+                    </div>
+                    <div class="capability-card">
+                        <i class="ph ph-image"></i>
+                        <span>Creative Assets</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-header">
+                        <h2>About Me</h2>
+                    </div>
+                    <div class="about-content-wrapper">
+                        <p class="about-text">I'm a multidisciplinary product designer focused on turning ideas into products.</p>
+                        <p class="about-text-secondary">My work spans product strategy, UX design, AI-assisted development, and conversion optimization. I enjoy working across the entire lifecycle from identifying opportunities to shipping solutions and improving results through iteration.</p>
+                        <div class="about-actions">
+                            <a href="mailto:purujit.product@gmail.com" class="btn btn-primary">Let's connect <i class="ph ph-arrow-right" style="margin-left: 0.5rem;"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">Purujit KG.</a>
+                    <p>AI Native Product Designer</p>
+                </div>
+                <div class="footer-links">
+                    <a href="mailto:purujit.product@gmail.com">Email</a>
+                    <a href="https://linkedin.com/in/purujitkg" target="_blank">LinkedIn</a>
+                    <a href="https://behance.net/purujitkg" target="_blank">Behance</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Purujit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
